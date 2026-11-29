@@ -1,3 +1,7 @@
+> **Çalışma deposu (WIP):** Bu fork, [alvarlagerlof/neurodiversity](https://github.com/alvarlagerlof/neurodiversity) projesinin GitHub Pages üzerinde yayına hazırlanan Türkçe uyarlama çalışma deposudur. Çeviri henüz başlamadı; sayfa şimdilik özgün İngilizce içeriği gösterir. Önizleme: https://hypothermia15.github.io/neurodiversity/
+>
+> **Work in progress:** This fork is a working repository for a Turkish adaptation of the original project, being prepared for GitHub Pages. The preview currently shows the original English content. The original README follows.
+
 ![Logo](public/favicons/favicon-192x192.png)
 
 # Neurodiversity Wiki
