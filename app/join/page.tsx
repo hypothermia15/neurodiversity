@@ -1,5 +1,6 @@
 import { LinkGridItem } from "app/components/LinkGridItem";
 import { Metadata } from "next";
+import { ogImage } from "app/og";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     title: "Katkıda bulun - Nöroçeşitlilik Rehberi",
     description:
       "Nöroçeşitlilik Rehberi Türkçe uyarlaması ve özgün Neurodiversity Wiki topluluğu hakkında bilgi.",
-    images: `https://${process.env.NEXT_PUBLIC_VERCEL_URL}/api/og/join`,
+    images: ogImage("join"),
   },
 };
 

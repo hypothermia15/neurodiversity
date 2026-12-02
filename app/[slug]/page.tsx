@@ -1,5 +1,6 @@
 import { allPages } from "contentlayer/generated";
 import { Metadata } from "next";
+import { ogImage } from "app/og";
 import { notFound } from "next/navigation";
 
 import { MDX } from "./components/Mdx";
@@ -18,13 +19,7 @@ export async function generateMetadata(props: {
     openGraph: {
       title: `${page.meta.title} - Nöroçeşitlilik Rehberi`,
       description: `${page.meta.description} Ayrıntılı bilgi için okuyun.`,
-      images: `https://${
-        process.env.NEXT_PUBLIC_VERCEL_URL
-      }/api/og/default?title=${encodeURIComponent(
-        `${page.meta.title}`,
-      )}&description=${encodeURIComponent(
-        `${page.meta.description} Ayrıntılı bilgi için okuyun.`,
-      )}`,
+      images: ogImage("default", `${page.meta.title}`, `${page.meta.description} Ayrıntılı bilgi için okuyun.`),
     },
   };
 }

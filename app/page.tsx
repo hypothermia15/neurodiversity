@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "app/og";
 
 import { DocLinkBanner } from "./components/DocLinkBanner";
 import { Header } from "./components/Header";
@@ -16,13 +17,7 @@ export const metadata: Metadata = {
     title: "Nöroçeşitlilik Rehberi",
     description:
       "Otizm, DEHB, OKB, bipolar, disleksi ve daha fazlası hakkında sade ve erişilebilir Türkçe bilgi rehberi.",
-    images: `https://${
-      process.env.NEXT_PUBLIC_VERCEL_URL
-    }/api/og/start?title=${encodeURIComponent(
-      "Nöroçeşitlilik Rehberi",
-    )}&description=${encodeURIComponent(
-      "Otizm, DEHB, OKB, bipolar, disleksi ve daha fazlası hakkında sade Türkçe bilgi rehberi.",
-    )}`,
+    images: ogImage("start", "Nöroçeşitlilik Rehberi", "Otizm, DEHB, OKB, bipolar, disleksi ve daha fazlası hakkında sade Türkçe bilgi rehberi."),
   },
 };
 

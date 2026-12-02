@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "app/og";
 import Image from "next/image";
 
 import { DocLinkBanner } from "../components/DocLinkBanner";
@@ -16,11 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Farkındalık Takvimi",
     description: "Nöroçeşitlilik Rehberi",
-    images: `https://${
-      process.env.NEXT_PUBLIC_VERCEL_URL
-    }/api/og/default?title=${encodeURIComponent(
-      "Farkındalık Takvimi",
-    )}&description=${encodeURIComponent("Nöroçeşitlilik Rehberi")}`,
+    images: ogImage("default", "Farkındalık Takvimi", "Nöroçeşitlilik Rehberi"),
   },
 };
 

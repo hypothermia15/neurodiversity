@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "app/og";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,13 +29,7 @@ export async function generateMetadata(props: {
     openGraph: {
       title: `${event.name} ne zaman?`,
       description: `${monthAndDay} tarihinde başlar.`,
-      images: `https://${
-        process.env.NEXT_PUBLIC_VERCEL_URL
-      }/api/og/default?title=${encodeURIComponent(
-        `${event.name}`,
-      )}&description=${encodeURIComponent(
-        `${monthAndDay} tarihinde başlar.`,
-      )}`,
+      images: ogImage("default", `${event.name}`, `${monthAndDay} tarihinde başlar.`),
     },
   };
 }
