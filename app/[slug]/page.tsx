@@ -13,17 +13,17 @@ export async function generateMetadata(props: {
   if (!page || !page.meta) notFound();
 
   return {
-    title: `${page.meta.title} - Neurodiversity.wiki`,
-    description: `${page.meta.description} Learn more here.`,
+    title: `${page.meta.title} - Nöroçeşitlilik Rehberi`,
+    description: `${page.meta.description} Ayrıntılı bilgi için okuyun.`,
     openGraph: {
-      title: `${page.meta.title} - Neurodiversity.wiki`,
-      description: `${page.meta.description} Learn more here.`,
+      title: `${page.meta.title} - Nöroçeşitlilik Rehberi`,
+      description: `${page.meta.description} Ayrıntılı bilgi için okuyun.`,
       images: `https://${
         process.env.NEXT_PUBLIC_VERCEL_URL
       }/api/og/default?title=${encodeURIComponent(
         `${page.meta.title}`,
       )}&description=${encodeURIComponent(
-        `${page.meta.description} Learn more here.`,
+        `${page.meta.description} Ayrıntılı bilgi için okuyun.`,
       )}`,
     },
   };

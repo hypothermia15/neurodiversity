@@ -18,12 +18,11 @@ export const revalidate = 120;
 export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
-    site: "@alvarlagerlof",
-    creator: "@alvarlagerlof",
   },
   openGraph: {
     type: "website",
-    siteName: "neurodiversity.wiki",
+    siteName: "Nöroçeşitlilik Rehberi",
+    locale: "tr_TR",
   },
   icons: [
     { url: "/favicons/favicon.ico" },
@@ -39,7 +38,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: React.PropsWithChildren) {
   return (
-    <html lang="en" className={inter.className}>
+    <html lang="tr" className={inter.className}>
       <body className="text-text-light dark:text-text-dark bg-background-light dark:bg-background-dark">
         {process.env.GITHUB_PAGES !== "true" && (
           <Script

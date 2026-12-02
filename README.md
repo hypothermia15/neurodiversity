@@ -1,37 +1,17 @@
-> **Çalışma deposu (WIP):** Bu fork, [alvarlagerlof/neurodiversity](https://github.com/alvarlagerlof/neurodiversity) projesinin GitHub Pages üzerinde yayına hazırlanan Türkçe uyarlama çalışma deposudur. Çeviri henüz başlamadı; sayfa şimdilik özgün İngilizce içeriği gösterir. Önizleme: https://hypothermia15.github.io/neurodiversity/
->
-> **Work in progress:** This fork is a working repository for a Turkish adaptation of the original project, being prepared for GitHub Pages. The preview currently shows the original English content. The original README follows.
-
 ![Logo](public/favicons/favicon-192x192.png)
 
-# Neurodiversity Wiki
+# Nöroçeşitlilik Rehberi (Türkçe Uyarlama)
 
-This website is a simple wiki about neurological conditions. As the site states:
+**Canlı site:** https://hypothermia15.github.io/neurodiversity/
 
-> Neurodiversity is a word that refers to the ways brains differ. These differences are grouped into conditions. This website helps you understand some common ones.
+DEHB, otizm spektrum bozukluğu, disleksi, diskalkuli, OKB, kaygı bozuklukları, bipolar bozukluk, insomni ve dissosiyatif kimlik bozukluğu hakkında sade, damgalayıcı olmayan ve kolay okunur Türkçe bilgi rehberi. [alvarlagerlof/neurodiversity](https://github.com/alvarlagerlof/neurodiversity) (*Neurodiversity Wiki*) projesinin Türkçe uyarlamasıdır.
 
-## Why?
+- **Özgün proje:** [Alvar Lagerlöf](https://github.com/alvarlagerlof/neurodiversity) ve Neurodiversity Wiki katkıcıları
+- **Türkçe çeviri ve uyarlama:** Doç. Dr. Miraç Barış Usta (Ondokuz Mayıs Üniversitesi Tıp Fakültesi, Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları AD, Aralık 2026)
+- **Değişiklik kaydı:** [UYARLAMA.md](UYARLAMA.md)
 
-Neurodiversity Wiki is a crowdsourced website that aims to spread awareness about neurological conditions. We define neurodiversity as all the ways in which our brains work differently.
+> **Bilgilendirme notu:** Bu sitedeki içerikler psikoeğitim ve genel bilgilendirme amaçlıdır; klinik değerlendirme, tanı ya da tedavinin yerini tutmaz. Özgün yazarlar bu Türkçe uyarlamayı incelemiş ya da onaylamış değildir.
 
-There are millions of neurodiverse people in the world. Yet knowledge about most neurological conditions is often none or close to it. The lack of knowledge leads to stigmatization, insensitive jokes, misconceptions, and ableism. When understanding increases, there’s a chance that the former decreases. More people would also be comfortable telling others about themselves and asking for help.
+## Lisans
 
-This website tackles the information problem by providing short and easy-to-read information. We believe that content should be short, and to the point. To maximize potential reach, it shouldn’t be a blog post, be written in medical language, be too long, be local to one country, or be buried deep behind marketing. We couldn’t find a website that fulfilled these goals, so we made one.
-
-## Who are we?
-
-We’re a group of neurodiverse people who are collaborating on content aiming to spread knowledge and understanding about neurodiversity and various neurological conditions. We’re writing from our life experiences to help more people understand us.
-
-## Want to join us?
-
-We’re a community looking for awesome people to join us. Neurodiverse people, writers, developers, designers and more are all welcome.
-
-[Joining the Discord server](https://discord.gg/48kqk6KcZ8) is the simplest way to help out. More options are listed on the [join page](https://neurodiversity.wiki/join)
-
-## Contributing
-
-See [CONTRIBUTING.md](/CONTRIBUTING.md) for ways to get started.
-
-## License
-
-[MIT](/LICENSE)
+Özgün proje [MIT Lisansı](LICENSE) ile yayımlanmıştır. Bu Türkçe uyarlama da aynı lisans altındadır.

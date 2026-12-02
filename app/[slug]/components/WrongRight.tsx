@@ -14,15 +14,15 @@ export function WrongRight({ title, wrong, right }: WrongRightProps) {
   return (
     <section className="space-y-8 sm:rounded-xl bg-white dark:bg-card-dark shadow-sm px-4 py-8 sm:py-4 -mx-4">
       <div>
-        <IconHeading variant="cross" alt="Cross icon">
-          {title} is not:
+        <IconHeading variant="cross" alt="Yanlış simgesi">
+          {title} şu değildir:
         </IconHeading>
         {wrong}
       </div>
 
       <div>
-        <IconHeading variant="check" alt="Check icon">
-          {title} is:
+        <IconHeading variant="check" alt="Doğru simgesi">
+          {title} şudur:
         </IconHeading>
         {right}
       </div>

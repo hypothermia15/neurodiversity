@@ -12,13 +12,13 @@ import { Main } from "../components/Main";
 import { Typography } from "../components/Typography";
 
 export const metadata: Metadata = {
-  title: "Join us - Neurodiversity Wiki",
+  title: "Katkıda bulun - Nöroçeşitlilik Rehberi",
   description:
-    "We're a small team working to educate the public through our crowd-sourced wiki. Join us to help contribute.",
+    "Nöroçeşitlilik Rehberi Türkçe uyarlaması ve özgün Neurodiversity Wiki topluluğu hakkında bilgi ve katkı bağlantıları.",
   openGraph: {
-    title: "Join us - Neurodiversity Wiki",
+    title: "Katkıda bulun - Nöroçeşitlilik Rehberi",
     description:
-      "We're a small team working to educate the public through our crowd-sourced wiki. Join us to help contribute.",
+      "Nöroçeşitlilik Rehberi Türkçe uyarlaması ve özgün Neurodiversity Wiki topluluğu hakkında bilgi.",
     images: `https://${process.env.NEXT_PUBLIC_VERCEL_URL}/api/og/join`,
   },
 };
@@ -27,29 +27,26 @@ export default function JoinPage() {
   return (
     <>
       <Header>
-        <Typography.Title>Join us</Typography.Title>
+        <Typography.Title>Katkıda bulun</Typography.Title>
         <Typography.Subtitle>
-          First of all, thank you for considering us! We're a small community
-          looking for more awesome people to join us.
+          İlginiz için teşekkür ederiz! Bu Türkçe uyarlama, açık kaynaklı
+          Neurodiversity Wiki projesine dayanmaktadır.
         </Typography.Subtitle>
       </Header>
 
       <Main>
         <section>
           <Typography.Body>
-            This website is created by people wanting to spread awareness about
-            neurodiversity. We're everything from developers, parents, designers
-            to journalists. To cover as many conditions as possible in a
-            representative way, we need the perspective of many. Together, we
-            can make a wiki that explains these conditions in a simple way for
-            the general public.
+            Özgün Neurodiversity Wiki, nöroçeşitlilik konusunda farkındalığı
+            artırmak isteyen gönüllü geliştiriciler, yazarlar, tasarımcılar ve
+            nöroçeşitli bireyler tarafından oluşturulmuştur. Türkçe uyarlama ise
+            Doç. Dr. Miraç Barış Usta (OMÜ Tıp Fakültesi ÇRS AD) tarafından
+            aileler, gençler ve eğitimciler için hazırlanmıştır.
           </Typography.Body>
           <Typography.Body>
-            So with that said, any help is appreciated. While people who can
-            write, code, design and organize are in need, that is not a
-            requirement. Feedback and personal perspective is also very
-            appreciated! If this is something that interests you, consider
-            joining us.
+            Türkçe çeviriyle ilgili düzeltme önerilerinizi GitHub deposundan
+            iletebilir ya da özgün uluslararası topluluğa Discord üzerinden
+            katılabilirsiniz.
           </Typography.Body>
         </section>
         <section>
@@ -57,12 +54,11 @@ export default function JoinPage() {
             <Image
               className="h-10 mb-2 w-auto"
               src={discordLogotype}
-              alt="Discord logo"
+              alt="Discord logosu"
             />
             <Typography.Body className="text-white! mb-8! md:max-w-[35ch] lg:max-w-[52ch]">
-              Our Discord server is the place where we organize and collaborate.
-              Discord is free to use for anyone, and provides an easy to use app
-              for computers and phones.
+              Özgün Neurodiversity Wiki topluluğu çalışmalarını Discord sunucusu
+              üzerinden yürütmektedir (İngilizce).
             </Typography.Body>
             <Button
               as={Link}
@@ -71,29 +67,29 @@ export default function JoinPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Join Discord server
+              Discord sunucusuna katıl
             </Button>
           </div>
 
           <Typography.Body>
-            If you do not want to do that yet or have questions you want
-            answered before joining, you can reach out on these channels.
+            Türkçe uyarlama ve diğer etkileşimli eğitim rehberleri için
+            aşağıdaki bağlantıları kullanabilirsiniz:
           </Typography.Body>
           <LinkGrid>
             <LinkGridItem
-              href="mailto:contact@neurodiversity.wiki"
-              title="Email"
-              description="Send an email"
+              href="https://github.com/hypothermia15/neurodiversity"
+              title="GitHub (Türkçe)"
+              description="Kaynak kod ve düzeltme önerileri"
             />
             <LinkGridItem
-              href="https://twitter.com/neurodiversityw"
-              title="Twitter"
-              description="Send a direct message"
+              href="https://miracbarisusta.com/rehberler/"
+              title="Diğer Rehberler"
+              description="miracbarisusta.com etkileşimli araçları"
             />
           </LinkGrid>
         </section>
 
-        <DocLinkBanner url="https://docs.google.com/document/d/1dWmoI7X5U6vZdHJHNMUBSG1D3W72KuA5FaOepXmiEOQ/edit?usp=sharing" />
+        <DocLinkBanner url="https://github.com/hypothermia15/neurodiversity/blob/main/UYARLAMA.md" />
       </Main>
     </>
   );

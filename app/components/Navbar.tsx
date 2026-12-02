@@ -28,14 +28,14 @@ export function Navbar() {
               <IconButton
                 variant="secondary"
                 src="/icons/calendar-light.svg"
-                alt="Calendar"
+                alt="Farkındalık takvimi"
                 badge="true"
                 className="dark:hidden"
               />
               <IconButton
                 variant="secondary"
                 src="/icons/calendar-light.svg"
-                alt="Calendar"
+                alt="Farkındalık takvimi"
                 badge="true"
                 className="hidden dark:block"
               />
@@ -44,7 +44,7 @@ export function Navbar() {
 
           {pathname !== "/join" && (
             <Button as={Link} href="/join" variant="primary">
-              Contribute
+              Katkıda bulun
             </Button>
           )}
         </div>

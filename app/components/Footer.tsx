@@ -26,28 +26,28 @@ function JoinBanner() {
       <ContentInset size="wide">
         <div className="flex flex-col items-center">
           <Typography.Title as="h2" className="text-center text-white">
-            Want to help out?
+            Diğer etkileşimli rehberler
           </Typography.Title>
           <Typography.Body
             as="h2"
             className="text-center max-w-xl text-white! mb-8"
           >
-            We're a community looking for awesome people to join us.
-            Neurodiverse people, writers, developers, designers and more are all
-            welcome.
+            Aileler, gençler ve klinisyenler için hazırlanan diğer ücretsiz
+            Türkçe rehberlere göz atabilir veya özgün Neurodiversity Wiki
+            topluluğuna katılabilirsiniz.
           </Typography.Body>
           <div className="flex flex-col items-center space-y-6 md:flex-row md:space-y-0 md:space-x-4">
             <Button
               as={Link}
-              href="https://discord.gg/48kqk6KcZ8"
+              href="https://miracbarisusta.com/rehberler/"
               variant="secondary"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Join Discord server
+              Tüm rehberler
             </Button>
             <Button as={Link} href="/join" variant="secondary">
-              Find out more
+              Katkı ve kaynaklar
             </Button>
           </div>
         </div>
@@ -86,8 +86,8 @@ function Bottom() {
               alt="Neurodiversity Wiki Logo"
             />
           </Link>
-          <Typography.Heading as="h2" className="max-w-[10ch]">
-            For better understanding
+          <Typography.Heading as="h2" className="max-w-[14ch]">
+            Daha iyi anlamak için
           </Typography.Heading>
         </section>
 
@@ -96,41 +96,51 @@ function Bottom() {
         <section className="flex flex-col mb-4 space-y-4 sm:space-y-0 sm:flex-row justify-between text-neutral-400">
           <div className="space-y-4">
             <p>
-              Made by{" "}
+              Özgün proje:{" "}
               <a
-                href="https://twitter.com/alvarlagerlof"
+                href="https://github.com/alvarlagerlof/neurodiversity"
                 target="_blank"
                 rel="noreferrer"
                 className="text-secondary hover:underline"
               >
                 Alvar Lagerlöf
               </a>{" "}
-              and contributors
+              ve Neurodiversity Wiki katkıcıları (MIT Lisansı). Türkçe uyarlama:{" "}
+              <a
+                href="https://miracbarisusta.com/"
+                target="_blank"
+                rel="noreferrer"
+                className="text-secondary hover:underline"
+              >
+                Doç. Dr. Miraç Barış Usta
+              </a>{" "}
+              (2026) ·{" "}
+              <a
+                href="https://github.com/hypothermia15/neurodiversity/blob/main/UYARLAMA.md"
+                target="_blank"
+                rel="noreferrer"
+                className="text-secondary hover:underline"
+              >
+                Uyarlama notları
+              </a>
+              .
+            </p>
+            <p className="text-sm text-neutral-500">
+              Bilgilendirme amaçlıdır; klinik değerlendirme veya tanı yerine
+              geçmez.
             </p>
 
             <ul className="flex flex-row space-x-4">
               <SocialIcon
-                name="Twitter"
-                link="https://twitter.com/neurodiversityw"
-                icon="/icons/twitter.svg"
-              />
-
-              <SocialIcon
-                name="GitHub"
-                link="https://github.com/alvarlagerlof/neurodiversity"
+                name="Türkçe uyarlama deposu (GitHub)"
+                link="https://github.com/hypothermia15/neurodiversity"
                 icon="/icons/github.svg"
               />
 
               <SocialIcon
-                name="Discord"
+                name="Özgün topluluk (Discord)"
                 link="https://discord.gg/48kqk6KcZ8"
                 icon="/icons/discord.svg"
-              />
-
-              <SocialIcon
-                name="Email"
-                link="mailto:contact@neurodiversity.wiki"
-                icon="/icons/email.svg"
               />
             </ul>
           </div>

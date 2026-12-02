@@ -15,34 +15,21 @@ export function EventItem({ event }: { event: Event }) {
 
   const link = useRef<HTMLAnchorElement | null>(null);
 
-  // Format date day
-  const pr = new Intl.PluralRules("en-US", { type: "ordinal" });
+  const day = new Intl.DateTimeFormat("tr-TR", {
+    day: "numeric",
+    month: "long",
+  }).format(new Date(event.startDate));
 
-  const suffixes = new Map([
-    ["one", "st"],
-    ["two", "nd"],
-    ["few", "rd"],
-    ["other", "th"],
-  ]);
-  const formatOrdinals = (n) => {
-    const rule = pr.select(n);
-    const suffix = suffixes.get(rule);
-    return `${n}${suffix}`;
-  };
-
-  const day = formatOrdinals(new Date(event.startDate).getDate());
-
-  // Remove CTA text since there is a button below
   const description = () => {
     if (page && page.meta) {
       return page.meta.description;
     }
 
     if (event.condition && event.condition.name) {
-      return `There's no description of ${event.condition.name} yet.`;
+      return `${event.condition.name} için henüz kısa açıklama eklenmedi.`;
     }
 
-    return `There's no description yet.`;
+    return `Henüz açıklama eklenmedi.`;
   };
 
   return (
@@ -68,9 +55,9 @@ export function EventItem({ event }: { event: Event }) {
             </Link>
           </Typography.Heading>
           <div>
-            {event.length == "week" && <Tag>Week starting {day}</Tag>}
+            {event.length == "week" && <Tag>{day} haftası</Tag>}
             {event.length == "day" && <Tag>{day}</Tag>}
-            {event.length == "month" && <Tag>Whole month</Tag>}
+            {event.length == "month" && <Tag>Tüm ay</Tag>}
           </div>
         </div>
 

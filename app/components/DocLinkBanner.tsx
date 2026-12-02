@@ -10,8 +10,9 @@ export function DocLinkBanner({ url }: { url: string }) {
       />
       <section>
         <Typography.Body>
-          The contents of this page is based on a Google doc. Feel free to{" "}
-          <ExternalLink href={url}>suggest changes.</ExternalLink>
+          Bu sayfanın içeriği açık kaynaklı Neurodiversity Wiki projesinden
+          uyarlanmıştır.{" "}
+          <ExternalLink href={url}>Kaynak belgeye veya uyarlama notlarına bakın.</ExternalLink>
         </Typography.Body>
       </section>
     </>

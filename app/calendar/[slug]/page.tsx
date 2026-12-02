@@ -17,23 +17,23 @@ export async function generateMetadata(props: {
 
   if (!event) return notFound();
 
-  const monthAndDay = new Intl.DateTimeFormat("en-us", {
+  const monthAndDay = new Intl.DateTimeFormat("tr-TR", {
     month: "long",
     day: "numeric",
   }).format(new Date(event.startDate));
 
   return {
-    title: `When is ${event.name}? - Neurodiversity.wiki`,
-    description: `${event.name} is an event starting on ${monthAndDay}. Learn more here.`,
+    title: `${event.name} ne zaman? - Nöroçeşitlilik Rehberi`,
+    description: `${event.name}, ${monthAndDay} tarihinde başlar. Ayrıntılı bilgi burada.`,
     openGraph: {
-      title: `When is ${event.name}?`,
-      description: `Starting on ${monthAndDay}. Learn more here.`,
+      title: `${event.name} ne zaman?`,
+      description: `${monthAndDay} tarihinde başlar.`,
       images: `https://${
         process.env.NEXT_PUBLIC_VERCEL_URL
       }/api/og/default?title=${encodeURIComponent(
-        `${event.name}?`,
+        `${event.name}`,
       )}&description=${encodeURIComponent(
-        `Starting on ${monthAndDay}. Learn more here.`,
+        `${monthAndDay} tarihinde başlar.`,
       )}`,
     },
   };
@@ -64,23 +64,27 @@ export default async function CalendarEvent(props) {
 
 function Subtitle({ event }: { event: Event }) {
   const date = new Date(event.startDate);
-  const monthName = new Intl.DateTimeFormat("en-us", { month: "long" }).format(
+  const rawMonth = new Intl.DateTimeFormat("tr-TR", { month: "long" }).format(
     date,
   );
-  const monthAndDay = new Intl.DateTimeFormat("en-us", {
+  const monthName =
+    rawMonth.charAt(0).toLocaleUpperCase("tr-TR") + rawMonth.slice(1);
+  const monthAndDay = new Intl.DateTimeFormat("tr-TR", {
     month: "long",
     day: "numeric",
   }).format(date);
 
   switch (event.length) {
     case "day":
-      return <Typography.Subtitle>On {monthAndDay}</Typography.Subtitle>;
+      return <Typography.Subtitle>{monthAndDay}</Typography.Subtitle>;
     case "week":
       return (
-        <Typography.Subtitle>Week starting {monthAndDay}</Typography.Subtitle>
+        <Typography.Subtitle>
+          {monthAndDay} tarihinde başlayan hafta
+        </Typography.Subtitle>
       );
     case "month":
-      return <Typography.Subtitle>Month of {monthName}</Typography.Subtitle>;
+      return <Typography.Subtitle>{monthName} ayı boyunca</Typography.Subtitle>;
   }
 
   return null;
@@ -96,7 +100,7 @@ function Organization({ event }: { event: Event }) {
             src={event.organization.logo}
             width={200}
             height={200}
-            alt={`Logo of ${event.organization.logo}`}
+            alt={`${event.organization.name} logosu`}
             unoptimized
           />
         )}
@@ -105,7 +109,7 @@ function Organization({ event }: { event: Event }) {
             <>
               <Typography.Heading>{event.organization.name}</Typography.Heading>
               <Typography.Body>
-                {event.name} was started by {event.organization.name}.
+                {event.name}, {event.organization.name} tarafından başlatılmıştır.
               </Typography.Body>
               <Button
                 as={Link}
@@ -113,18 +117,15 @@ function Organization({ event }: { event: Event }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                Visit official website
+                Resmî siteyi ziyaret et
               </Button>
             </>
           ) : (
             <>
-              <Typography.Heading>
-                Organization behind the event
-              </Typography.Heading>
+              <Typography.Heading>Düzenleyen kuruluş</Typography.Heading>
               <Typography.Body>
-                There's currently no information about the organization behind
-                this event. If you're interested in contributing, please check
-                out the banner below.
+                Bu farkındalık gününü düzenleyen kuruluş hakkında henüz ayrıntılı
+                bilgi eklenmemiştir.
               </Typography.Body>
             </>
           )}
@@ -142,20 +143,19 @@ function About({ event }: { event: Event }) {
   if (event.condition) {
     return (
       <section>
-        <Typography.Heading>About {event.condition.name}</Typography.Heading>
+        <Typography.Heading>{event.condition.name} hakkında</Typography.Heading>
         {page && page.meta ? (
           <>
             <Typography.Body>{page.meta.description}</Typography.Body>
             <Button as={Link} href={`/${event.condition.linkedPage}`}>
-              Learn more
+              Ayrıntılı bilgi
             </Button>
           </>
         ) : (
           <>
             <Typography.Body>
-              Neurodiversity Wiki does not yet have a page about{" "}
-              {event.condition.name}. If you're interested in helping create
-              one, consider joining us. More information is in the banner below.
+              Nöroçeşitlilik Rehberi’nde {event.condition.name} için henüz ayrı
+              bir sayfa bulunmamaktadır.
             </Typography.Body>
           </>
         )}

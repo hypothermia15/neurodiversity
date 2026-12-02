@@ -10,17 +10,17 @@ import newIcon from "./icons/new.svg";
 import { allEvents, Event } from ".contentlayer/generated";
 
 export const metadata: Metadata = {
-  title: "Neurological Awareness Calendar - Neurodiversity Wiki",
+  title: "Farkındalık Takvimi - Nöroçeşitlilik Rehberi",
   description:
-    "Throughout the year, there are months, weeks and days where various neurological conditions are highlighted to spread awareness. This is a calendar of some of them.",
+    "Yıl boyunca çeşitli nörogelişimsel ve ruhsal durumlara dikkat çekmek için düzenlenen farkındalık gün, hafta ve ayları takvimi.",
   openGraph: {
-    title: "Neurological Awareness Calendar",
-    description: "By Neurodiversity Wiki",
+    title: "Farkındalık Takvimi",
+    description: "Nöroçeşitlilik Rehberi",
     images: `https://${
       process.env.NEXT_PUBLIC_VERCEL_URL
     }/api/og/default?title=${encodeURIComponent(
-      "Neurological Awareness Calendar",
-    )}&description=${encodeURIComponent("By Neurodiversity Wiki")}`,
+      "Farkındalık Takvimi",
+    )}&description=${encodeURIComponent("Nöroçeşitlilik Rehberi")}`,
   },
 };
 
@@ -43,21 +43,21 @@ export default function CalendarPage() {
         <div className="w-full flex flex-row justify-end h-14 sm:h-0 sm:relative">
           <Image
             src={newIcon}
-            alt="star shaped banner saying new"
+            alt="Yeni etiketi"
             className="absolute sm:-top-6 sm:right-0 rotate-[15deg]"
           />
         </div>
         <Typography.Title>
           <span className="italic font-medium text-xl">
-            The Neurodiversity Wiki
+            Nöroçeşitlilik Rehberi
           </span>
           <br />
-          Neurological Awareness Calendar
+          Farkındalık Takvimi
         </Typography.Title>
         <Typography.Subtitle>
-          Throughout the year, there are months, weeks and days where various
-          neurological conditions are highlighted to spread awareness. Here’s a
-          calendar of the ones covered on this site.
+          Yıl boyunca çeşitli nörolojik ve nörogelişimsel durumlara dikkat
+          çekmek için düzenlenen farkındalık gün, hafta ve ayları bulunur. Bu
+          sitede yer alan başlıca tarihleri aşağıda görebilirsiniz.
         </Typography.Subtitle>
       </Header>
 
@@ -71,7 +71,7 @@ export default function CalendarPage() {
             })}
         </ul>
 
-        <DocLinkBanner url="https://docs.google.com/document/d/1hKr_t99hzFR3Foj1SLzUSLy6NbOYDJ2Es18DwZdUm0Q/edit?usp=sharing" />
+        <DocLinkBanner url="https://github.com/hypothermia15/neurodiversity/blob/main/UYARLAMA.md" />
       </Main>
     </>
   );
@@ -79,7 +79,8 @@ export default function CalendarPage() {
 
 function Month({ month, events }: { month: string; events: Event[] }) {
   const date = new Date(2000, parseInt(month), 0); // 2009-11-10
-  const monthName = date.toLocaleString("default", { month: "long" });
+  const rawMonth = date.toLocaleString("tr-TR", { month: "long" });
+  const monthName = rawMonth.charAt(0).toLocaleUpperCase("tr-TR") + rawMonth.slice(1);
 
   return (
     <li>

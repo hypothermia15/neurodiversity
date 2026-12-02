@@ -5,7 +5,7 @@ export default function PageNotFound() {
   return (
     <>
       <Typography.Title>404</Typography.Title>
-      <Text>Page not found</Text>
+      <Text>Sayfa bulunamadı</Text>
     </>
   );
 }
