@@ -1,10 +1,10 @@
+import Image from "next/image";
 import { Metadata } from "next";
 import { ogImage } from "app/og";
 
+import { ConditionExplorer } from "./components/ConditionExplorer";
 import { DocLinkBanner } from "./components/DocLinkBanner";
 import { Header } from "./components/Header";
-import { LinkGrid } from "./components/LinkGrid";
-import { LinkGridItem } from "./components/LinkGridItem";
 import { Main } from "./components/Main";
 import { Typography } from "./components/Typography";
 import { allPages } from ".contentlayer/generated";
@@ -22,6 +22,12 @@ export const metadata: Metadata = {
 };
 
 export default async function IndexPage() {
+  const items = allPages.map(({ slug, name, explaination }) => ({
+    slug,
+    name,
+    explaination,
+  }));
+
   return (
     <>
       <Header>
@@ -31,22 +37,24 @@ export default async function IndexPage() {
           sınıflandırılır. Bu site, sık karşılaşılan nörogelişimsel ve ruhsal
           durumları sade bir dille anlamanıza yardımcı olur.
         </Typography.Subtitle>
+        <figure className="nd-cover-frame mt-8 rounded-2xl border p-2.5 shadow-xs">
+          <Image
+            src="/kapak-levha.jpg"
+            alt="Nöroçeşitlilik sonsuzluk kurdelesi ve 9 bilişsel çeşitlilik halkası görsel levhası"
+            width={1200}
+            height={675}
+            priority
+            className="w-full h-auto rounded-xl object-cover aspect-video"
+          />
+          <figcaption className="mt-2 text-center text-xs opacity-70">
+            9 nörogelişimsel ve ruhsal durum · Sade Türkçe psikoeğitim · Farkındalık takvimi
+          </figcaption>
+        </figure>
       </Header>
 
       <Main>
         <section>
-          <LinkGrid>
-            {allPages.map(({ slug, name, explaination }) => {
-              return (
-                <LinkGridItem
-                  key={slug}
-                  href={`/${slug}`}
-                  title={name}
-                  description={explaination}
-                />
-              );
-            })}
-          </LinkGrid>
+          <ConditionExplorer items={items} />
         </section>
 
         <section>

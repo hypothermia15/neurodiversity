@@ -11,18 +11,20 @@ import logoMarkSecondary from "../../public/logos/logomark-secondary.svg";
 import { Button } from "./Button";
 import { ContentInset } from "./ContentInset";
 import { IconButton } from "./IconButton";
+import { ReadingControls } from "./ReadingControls";
 
 export function Navbar() {
   const pathname = usePathname();
 
   return (
     <ContentInset size="wide">
-      <nav className="mt-8 w-full flex flex-row justify-between items-center">
+      <nav className="mt-8 w-full flex flex-wrap gap-3 justify-between items-center">
         <ClickableLogo />
 
         {/* <DonateDropdown /> */}
 
-        <div className="flex flex-row space-x-3 items-center">
+        <div className="flex flex-row flex-wrap gap-2 sm:gap-3 items-center">
+          <ReadingControls />
           {pathname !== "/calendar" && (
             <Link href="/calendar">
               <IconButton
