@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 import logomarkSecondary from "../../public/logos/logomark-secondary.svg";
 import { Button } from "./Button";
@@ -21,6 +22,19 @@ export function Footer() {
 }
 
 function JoinBanner() {
+  const [rehberHref, setRehberHref] = useState(
+    "https://miracbarisusta.com/rehberler/",
+  );
+
+  useEffect(() => {
+    if (
+      window.location.hostname.endsWith("github.io") &&
+      Date.now() < Date.parse("2026-12-12T00:00:00+03:00")
+    ) {
+      setRehberHref("https://github.com/hypothermia15#rehberler");
+    }
+  }, []);
+
   return (
     <section className="w-full bg-primary bg-join-mobile sm:bg-join bg-cover bg-center py-16 sm:py-28 ">
       <ContentInset size="wide">
@@ -39,7 +53,7 @@ function JoinBanner() {
           <div className="flex flex-col items-center space-y-6 md:flex-row md:space-y-0 md:space-x-4">
             <Button
               as={Link}
-              href="https://miracbarisusta.com/rehberler/"
+              href={rehberHref}
               variant="secondary"
               target="_blank"
               rel="noopener noreferrer"

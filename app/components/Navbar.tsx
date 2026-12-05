@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 import logoPrimary from "../../public/logos/logo-primary.svg";
 import logoSecondary from "../../public/logos/logo-secondary.svg";
@@ -15,13 +16,25 @@ import { ReadingControls } from "./ReadingControls";
 
 export function Navbar() {
   const pathname = usePathname();
+  const [rehberHref, setRehberHref] = useState(
+    "https://miracbarisusta.com/rehberler/",
+  );
+
+  useEffect(() => {
+    if (
+      window.location.hostname.endsWith("github.io") &&
+      Date.now() < Date.parse("2026-12-12T00:00:00+03:00")
+    ) {
+      setRehberHref("https://github.com/hypothermia15#rehberler");
+    }
+  }, []);
 
   return (
     <ContentInset size="wide">
       <nav className="mt-8 w-full flex flex-wrap gap-3 justify-between items-center">
         <div className="flex items-center gap-3">
           <a
-            href="https://miracbarisusta.com/rehberler/"
+            href={rehberHref}
             className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:border-purple-600 transition-colors whitespace-nowrap"
           >
             ← Rehberler
