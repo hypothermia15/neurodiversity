@@ -19,7 +19,15 @@ export function Navbar() {
   return (
     <ContentInset size="wide">
       <nav className="mt-8 w-full flex flex-wrap gap-3 justify-between items-center">
-        <ClickableLogo />
+        <div className="flex items-center gap-3">
+          <a
+            href="https://miracbarisusta.com/rehberler/"
+            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:border-purple-600 transition-colors whitespace-nowrap"
+          >
+            ← Rehberler
+          </a>
+          <ClickableLogo />
+        </div>
 
         {/* <DonateDropdown /> */}
 

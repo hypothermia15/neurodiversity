@@ -16,13 +16,26 @@ const inter = Inter({
 export const revalidate = 120;
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hypothermia15.github.io/neurodiversity/"),
+  alternates: {
+    canonical: "./",
+  },
   twitter: {
     card: "summary_large_image",
+    images: ["https://hypothermia15.github.io/neurodiversity/og-image.png"],
   },
   openGraph: {
     type: "website",
     siteName: "Nöroçeşitlilik Rehberi",
     locale: "tr_TR",
+    images: [
+      {
+        url: "https://hypothermia15.github.io/neurodiversity/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Nöroçeşitlilik Rehberi — 9 durum üzerine sade Türkçe bilgi rehberi",
+      },
+    ],
   },
   icons: [
     { url: "/favicons/favicon.ico" },
